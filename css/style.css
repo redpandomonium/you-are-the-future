@@ -249,3 +249,43 @@ mark.verify { padding: 0 .35em; border-radius: 4px; background: #ffe58a; color: 
 .loop-out { margin: 1rem 0 0; font-weight: 600; }
 @media (max-width: 600px) { .loop { --r: 6.5rem; transform: scale(.95); } .loop-steps li { width: 5.8rem; font-size: .75rem; } }
 @media (prefers-reduced-motion: reduce) { .loop-bird { transition: none; } }
+
+/* Dairy page: the loan scale. --tilt tips the beam; the pans turn the other way so they stay level. */
+.scale-box { margin: 1.75rem 0 0; padding: 1.25rem; background: var(--wash); border: 2px solid var(--pencil); border-radius: 10px; }
+.scale-box figcaption { font-weight: 700; margin-bottom: 1rem; }
+.scale { position: relative; height: 19rem; max-width: 30rem; margin: 0 auto; }
+.post { position: absolute; left: 50%; top: 2.5rem; bottom: 0; width: 6px; margin-left: -3px; background: var(--ink); border-radius: 3px; }
+.post::after { content: ""; position: absolute; bottom: 0; left: 50%; width: 7rem; height: 6px; transform: translateX(-50%); background: var(--ink); border-radius: 3px; }
+.beam { position: absolute; z-index: 1; left: 8%; right: 8%; top: 2.5rem; height: 6px; background: var(--ink); border-radius: 3px; transform: rotate(var(--tilt, 0deg)); transition: transform .6s cubic-bezier(.3,1.4,.5,1); }
+.pan { position: absolute; top: 3px; width: 9rem; transform: translateX(-50%) rotate(calc(-1 * var(--tilt, 0deg))); transform-origin: 50% 0; transition: transform .6s cubic-bezier(.3,1.4,.5,1); display: flex; flex-direction: column; align-items: center; }
+.pan-loan { left: 0; } .pan-farm { left: 100%; }
+.pan::before { content: ""; width: 2px; height: 1.6rem; background: var(--ink); }
+.pan-load { order: 2; display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; min-height: 1rem; }
+.pan img { order: 3; width: 2.4rem; height: 2.4rem; object-fit: contain; }
+.pan-farm .pan-load { order: 1; margin-bottom: -2px; }
+.pan-farm::before { order: 0; }
+.pan::after { content: ""; order: 4; width: 7rem; height: .5rem; background: var(--ink); border-radius: 0 0 1rem 1rem; }
+.pan-name { order: 5; margin-top: .25rem; font-size: .8rem; font-weight: 700; }
+.weight { display: block; padding: .15rem .5rem; font-size: .72rem; font-weight: 700; color: #fff; background: var(--pencil); border-radius: 4px; white-space: nowrap; animation: drop .4s ease-out; }
+.weight.loan { padding: .5rem .9rem; font-size: .85rem; background: var(--ink); }
+@keyframes drop { from { transform: translateY(-1.5rem); opacity: 0; } }
+.conditions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .5rem; }
+.conditions button { font: inherit; font-size: .9rem; font-weight: 600; min-height: 44px; padding: .35rem 1rem; color: var(--pencil); background: #fff; border: 2px solid var(--pencil); border-radius: 999px; cursor: pointer; }
+.conditions button:disabled { color: #fff; background: var(--pencil); cursor: default; }
+.scale-note { min-height: 3rem; margin: .9rem 0 0; font-weight: 600; text-align: center; }
+
+/* Dairy page: the two milk cartons */
+.cartons { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 1rem; margin-top: 1.5rem; }
+.carton { all: unset; box-sizing: border-box; position: relative; display: flex; flex-direction: column; align-items: center; gap: .4rem; padding: 1rem; text-align: center; background: #fff; border: 2px solid var(--pencil); border-radius: 10px; cursor: pointer; }
+.carton:focus-visible { outline: 3px solid var(--pencil); outline-offset: 4px; }
+.carton img { width: 4.5rem; height: 6rem; object-fit: contain; }
+.carton.imported img { filter: sepia(.6) saturate(.8); }
+.carton-name { font-weight: 700; }
+.tag { position: absolute; top: .75rem; right: -.5rem; padding: .15rem .6rem; font-size: .8rem; font-weight: 700; color: #fff; background: var(--pencil); border-radius: 4px 0 0 4px; rotate: 6deg; }
+.carton.imported .tag { background: var(--ink); }
+.carton-why { max-height: 0; overflow: hidden; font-size: .9rem; line-height: 1.45; text-align: left; transition: max-height .35s ease; }
+.carton[aria-expanded="true"] .carton-why { max-height: 12rem; }
+.carton[aria-expanded="true"] { background: var(--wash); }
+.cartons + .tl-hint { margin-top: .6rem; }
+@media (max-width: 600px) { .scale { height: 18rem; } .pan { width: 7rem; } .pan::after { width: 5.5rem; } }
+@media (prefers-reduced-motion: reduce) { .beam, .pan, .carton-why { transition: none; } .weight { animation: none; } }
