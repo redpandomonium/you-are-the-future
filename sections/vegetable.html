@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vegetable: Indigenous Agriculture</title>
+<link rel="icon" href="../art/icon.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="section-head">
+  <a class="back" href="../index.html">Back to the plate</a>
+  <div class="title">
+    <img src="../art/vegetable.webp" alt="">
+    <div><p>Vegetable</p><h1>Indigenous Agriculture</h1></div>
+  </div>
+</header>
+<main class="section">
+  <section class="origin">
+    <h2>Where do vegetables come from?</h2>
+    <p>Vegetables that we eat regularly in the United States originated from the American continents. Produce such as maize were important to several ancient empires like the Aztec Empire and the Incan Empire. After colonization, these plants were widely grown and globalized. The U.S. currently produces around <a href="https://www.cropprophet.com/us-corn-production-by-state" target="_blank" rel="noopener">15 to 17 billion bushels each year</a>, with only <a href="https://www.cropprophet.com/us-corn-production-by-state" target="_blank" rel="noopener">2.865 billion of those bushels actually being exported</a> (Dutton).</p>
+  </section>
+  <section class="text">
+    <h2>The Three Sisters</h2>
+    <p>Many of these Indigenous civilizations began developing ways to cultivate and farm these vegetables, although not to the scale of today. Most notably the Three Sisters farming method, originating from Mesoamerica but practiced widely across North America, using corn, beans, and squash.</p>
+    <p><strong>How it works:</strong></p>
+    <ul class="sisters">
+      <li><strong>Corn</strong> grows tall and sturdy, behaving like a trellis for the beans to climb onto.</li>
+      <li><strong>Beans</strong> give the corn stability in the wind, while also fixing atmospheric nitrogen into the soil for the corn and squash.</li>
+      <li><strong>Squash</strong> spreads wide leaves across the ground to shade the soil, locking in moisture and suppressing weeds.</li>
+    </ul>
+    <p>This is an example of polyculture, which provides a self-sustaining ecological system where each crop supports the others’ growth. <a href="https://farmonaut.com/blogs/multiple-farming-7-key-benefits-for-modern-agriculture" target="_blank" rel="noopener">Currently, harvesting two crops from a single field within the same year accounts for roughly 2% of total U.S. cropland</a> (“Multiple Farming”).</p>
+  </section>
+  <!-- A clickable offshoot: closed until the visitor opens it. -->
+  <details class="offshoot">
+    <summary>Chinampas: the floating gardens</summary>
+    <p>The chinampas were first built by the early Nahua peoples and largely expanded by the Aztec civilization on the shallow lakes of the Valley of Mexico. These beds were separated by canals, allowing water to seep through the soil to keep roots hydrated, while farmers could scoop nutrient-rich mud and organic matter from the canals back onto the bed. <a href="https://allthatsinteresting.com/chinampas" target="_blank" rel="noopener">This sustainable system was able to help sustain an estimated 200,000 to 400,000 people within the Valley of Mexico</a> (Dunn). <a href="https://www.chinampasxochimilco.com/our-history" target="_blank" rel="noopener">There are still some active chinampas that survive, mainly in Xochimilco</a> (“Our History”).</p>
+    <div class="photos">
+      <figure>
+        <img src="../art/photos/chinampas-canal.jpg" alt="A calm canal in Xochimilco lined with tall trees growing on chinampas" loading="lazy">
+        <figcaption>Chinampas along a canal in Xochimilco today. Photo: Emmanuel Eslava, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</figcaption>
+      </figure>
+      <figure>
+        <img src="../art/photos/chinampa-farmer.jpg" alt="A farmer bending over a grassy chinampa bank, with corn growing behind him" loading="lazy">
+        <figcaption>A farmer working a chinampa, with corn at the water’s edge. Photo: Jflo23, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>.</figcaption>
+      </figure>
+      <figure class="tall">
+        <img src="../art/photos/codex-mendoza.jpg" alt="Painted codex page: an eagle on a cactus at the center of a square divided by blue canals, surrounded by seated Aztec leaders" loading="lazy">
+        <figcaption>The founding of Tenochtitlan, a city built on a lake and divided by canals, from the <em>Codex Mendoza</em> (ca. 1541). Public domain.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <section class="text takeaway">
+    <h2>What this means for your plate</h2>
+    <p>These ancient farming systems teach us about the importance of designing relevant farming strategies that support local ecosystems. <a href="https://ourworldindata.org/global-land-for-agriculture" target="_blank" rel="noopener">Currently, agriculture covers 44% to 50% of the world’s habitable land</a> (Ritchie and Roser). However, much of this land is not effective in cultivating crops and leveraging the soil to its maximum benefit. Currently, we see the need to reorient our agricultural industry with sustainable practices as we move forward.</p>
+  </section>
+  <section class="interactive" id="ler">
+    <h2>Plant the plot</h2>
+    <p>Plant each crop in its own field, or all three together, to see how much land the Three Sisters save. The numbers come from a real field trial grown with Native growers in Iowa (Kapayou et al.).</p>
+    <div class="plant-buttons" id="crop-buttons"></div>
+    <div class="demo">
+      <div class="plot" id="plot" role="img" aria-label="Empty plot"></div>
+      <div>
+        <div aria-live="polite">
+          <p class="ler-value">LER <strong id="ler-value">–</strong></p>
+          <p id="ler-meaning"></p>
+        </div>
+        <div class="corn-control" id="corn-control" hidden>
+          <label for="corn-share">Corn’s harvest in the mix: <strong id="corn-value"></strong></label>
+          <input type="range" id="corn-share">
+          <p class="note">Corn smut and a storm destroyed the study’s corn, so the researchers estimated it at 50–75%. Slide to see the range.</p>
+        </div>
+        <div id="land"></div>
+        <div id="ler-math"></div>
+      </div>
+    </div>
+  </section>
+  <section class="sources">
+    <h2>Works Cited</h2>
+    <ul class="works-cited">
+      <li><em>Codex Mendoza</em>. Ca. 1541, Bodleian Library, University of Oxford. <em>Wikimedia Commons</em>, <a href="https://commons.wikimedia.org/wiki/File:First_page_of_the_Codex_Mendoza,_ca._1541_restored.jpeg" target="_blank" rel="noopener">commons.wikimedia.org/wiki/File:First_page_of_the_Codex_Mendoza,_ca._1541_restored.jpeg</a>. Accessed 9 Dec. 2026.</li>
+      <li>Dunn, Morgan. “The Fascinating History of Chinampas, the Mesoamerican Method of Farming on Water.” <em>All That’s Interesting</em>, 15 Feb. 2024, <a href="https://allthatsinteresting.com/chinampas" target="_blank" rel="noopener">allthatsinteresting.com/chinampas</a>.</li>
+      <li>Dutton, Jan. “US Corn Production by State: The Top 11 Rankings [in 2024].” <em>CropProphet</em>, 1 Oct. 2024, <a href="https://www.cropprophet.com/us-corn-production-by-state" target="_blank" rel="noopener">www.cropprophet.com/us-corn-production-by-state</a>.</li>
+      <li>Eslava, Emmanuel. “Paisaje del canal y chinampas en Xochimilco.” <em>Wikimedia Commons</em>, <a href="https://commons.wikimedia.org/wiki/File:Paisaje_del_canal_y_chinampas_en_Xochimilco.JPG" target="_blank" rel="noopener">commons.wikimedia.org/wiki/File:Paisaje_del_canal_y_chinampas_en_Xochimilco.JPG</a>. Accessed 9 Dec. 2026.</li>
+      <li>Jflo23. “Chinampa.” <em>Wikimedia Commons</em>, <a href="https://commons.wikimedia.org/wiki/File:Chinampa.JPG" target="_blank" rel="noopener">commons.wikimedia.org/wiki/File:Chinampa.JPG</a>. Accessed 9 Dec. 2026.</li>
+      <li>Kapayou, D. G., et al. “Reuniting the Three Sisters: Collaborative Science with Native Growers to Improve Soil and Community Health.” <em>Agriculture and Human Values</em>, vol. 40, no. 1, 2023, pp. 65–82, <a href="https://doi.org/10.1007/s10460-022-10336-z" target="_blank" rel="noopener">doi.org/10.1007/s10460-022-10336-z</a>.</li>
+      <li>“Multiple Farming: 7 Key Benefits for Modern Agriculture.” <em>Farmonaut</em>, <a href="https://farmonaut.com/blogs/multiple-farming-7-key-benefits-for-modern-agriculture" target="_blank" rel="noopener">farmonaut.com/blogs/multiple-farming-7-key-benefits-for-modern-agriculture</a>. Accessed 9 Dec. 2026.</li>
+      <li>“Our History.” <em>Chinampas Xochimilco</em>, <a href="https://www.chinampasxochimilco.com/our-history" target="_blank" rel="noopener">www.chinampasxochimilco.com/our-history</a>. Accessed 9 Dec. 2026.</li>
+      <li>Ritchie, Hannah, and Max Roser. “Half of the World’s Habitable Land Is Used for Agriculture.” <em>Our World in Data</em>, 11 Nov. 2019, <a href="https://ourworldindata.org/global-land-for-agriculture" target="_blank" rel="noopener">ourworldindata.org/global-land-for-agriculture</a>.</li>
+    </ul>
+  </section>
+</main>
+<nav class="next" aria-label="Continue"><a href="../index.html" data-finish="vegetable">Finish and return to the plate</a></nav>
+<script src="../js/ler-data.js"></script>
+<script src="../js/ler.js"></script>
+<script src="../js/journey.js"></script>
+</body>
+</html>

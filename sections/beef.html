@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beef: World-Systems Theory</title>
+<link rel="icon" href="../art/icon.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="section-head">
+  <a class="back" href="../index.html">Back to the plate</a>
+  <div class="title">
+    <img src="../art/beef.webp" alt="">
+    <div><p>Beef</p><h1>World-Systems Theory</h1></div>
+  </div>
+</header>
+<main class="section">
+  <div class="trip" id="trip" aria-hidden="true">
+    <p class="trip-label">Your steak’s trip: <strong id="trip-now">Pasture</strong></p>
+    <ol class="trip-line">
+    <li data-stop="Pasture"><img src="../art/icons/ground.png" alt=""><span>Pasture</span></li>
+    <li data-stop="Feed field"><img src="../art/icons/beans.png" alt=""><span>Feed field</span></li>
+    <li data-stop="Feedlot"><img src="../art/icons/corn.png" alt=""><span>Feedlot</span></li>
+    <li data-stop="Packing plant"><img src="../art/icons/beef.png" alt=""><span>Packing plant</span></li>
+    <li data-stop="Your plate"><img src="../art/icons/plate.png" alt=""><span>Your plate</span></li>
+      <img class="trip-steak" id="trip-steak" src="../art/icons/beef.png" alt="">
+    </ol>
+  </div>
+  <section class="origin">
+    <h2>Where does beef come from?</h2>
+    <p>Your steak’s ancestors were aurochs, wild cattle domesticated about 10,000 years ago in the Middle East and South Asia (Verdugo et al.). Cattle didn’t exist in the Americas until Columbus shipped them over in 1493 (“Ancient DNA”). Today U.S. cattle graze on ranches, fatten on corn in feedlots (USDA ERS, “Cattle &amp; Beef”), and share shelf space with imports from Brazil, the world’s largest beef exporter (USDA FAS). One steak can cross three countries before it hits your plate.</p>
+  </section>
+  <section class="text">
+    <h2>Global supply chains</h2>
+    <p><strong>World-systems theory</strong> maps the global economy: a rich core sells high-value goods, a poor periphery supplies cheap land, labor and raw materials, and the wealth flows to the core (Wallerstein).</p>
+    <p>Follow the steak. In Brazil, rainforest is bulldozed for soybeans that feed European livestock while the people next to those fields go hungry (<em>We Feed the World</em>). The rancher buys seed, fertilizer and machines from John Deere, Dow and Koch, then sells to a handful of giant processors. Money leaks out of the farm at both ends and pools in the core.</p>
+    <p>The theory has blind spots: it reduces everything to economics and ignores corruption and mismanagement inside poorer countries.</p>
+  </section>
+  <section class="text">
+    <h2>Environmental effects of beef and big agriculture</h2>
+    <p>Food is a climate problem. Agriculture produces 13.5% of global greenhouse gases, and land use change (mostly clearing forest) adds 18.2%. Together, industrial agriculture drives at least 30% of emissions.</p>
+    <p>Cows make it worse. They digest grass without oxygen and release <strong>methane</strong> (CH₄), a potent greenhouse gas:</p>
+    <p class="equation" aria-label="carbon dioxide plus 8 hydrogen makes 2 water plus energy plus methane">CO₂ + 8H → 2H₂O + energy + CH₄</p>
+    <p>Beef also drinks water: roughly 15,000 liters per kilogram, counting its feed (Mekonnen and Hoekstra). Per serving and per calorie, livestock has the highest emissions of any food. Cutting beef alone won’t fix the climate, and the industry is fighting change: more than 300 Big Ag lobbyists attended the COP30 climate talks in 2025.</p>
+    <figure class="diet-chart">
+      <figcaption><strong>Greenhouse gas emissions from food, per person, by diet</strong><span>Today’s omnivore trend = 100. Lower is better (Tilman and Clark).</span></figcaption>
+      <ol class="bars">
+      <li><span class="bar-name">Omnivore (today’s trend)</span><span class="bar-track"><span class="bar" style="--v:100%" title="Omnivore (today’s trend): 100"></span></span><span class="bar-value">100</span></li>
+      <li><span class="bar-name">Mediterranean</span><span class="bar-track"><span class="bar" style="--v:70%" title="Mediterranean: 70"></span></span><span class="bar-value">70</span></li>
+      <li><span class="bar-name">Pescatarian</span><span class="bar-track"><span class="bar" style="--v:55%" title="Pescatarian: 55"></span></span><span class="bar-value">55</span></li>
+      <li><span class="bar-name">Vegetarian</span><span class="bar-track"><span class="bar" style="--v:45%" title="Vegetarian: 45"></span></span><span class="bar-value">45</span></li>
+      </ol>
+    </figure>
+  </section>
+  <section class="text takeaway">
+    <h2>What this means for your plate</h2>
+    <p>You’re the last link in this chain. Every steak you buy sends a signal back to the feedlot, the soy field and the forest. Next: chicken.</p>
+  </section>
+  <section class="interactive">
+    <h2>Follow the steak</h2>
+    <p class="tl-hint">Hover over or tap each stop to see what happens there and who profits.</p>
+    <ol class="timeline">
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-0">
+          <img src="../art/icons/beans.png" alt=""><span class="tl-date">Feed field</span>
+        </button>
+        <p class="tl-text" id="tl-text-0"><strong>Step 1, the feed field (Brazil):</strong> Rainforest is cleared for soy. Exporters profit; neighbors go hungry (<em>We Feed the World</em>).</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-1">
+          <img src="../art/icons/corn.png" alt=""><span class="tl-date">Inputs</span>
+        </button>
+        <p class="tl-text" id="tl-text-1"><strong>Step 2, the inputs:</strong> Seed, fertilizer and machines. John Deere, Dow and Koch profit.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-2">
+          <img src="../art/icons/ground.png" alt=""><span class="tl-date">Ranch &amp; feedlot</span>
+        </button>
+        <p class="tl-text" id="tl-text-2"><strong>Step 3, the ranch and feedlot:</strong> Cattle fatten and release methane. The farmer carries the debt.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-3">
+          <img src="../art/icons/beef.png" alt=""><span class="tl-date">Packing plant</span>
+        </button>
+        <p class="tl-text" id="tl-text-3"><strong>Step 4, the packing plant:</strong> Four companies buy about 85% of the cattle slaughtered for U.S. beef (USDA ERS, “Concentration”).</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-4">
+          <img src="../art/icons/plate.png" alt=""><span class="tl-date">Your plate</span>
+        </button>
+        <p class="tl-text" id="tl-text-4"><strong>Step 5, your plate:</strong> Retailers profit, you pay the price, and the climate pays the rest.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="sources">
+    <h2>Works Cited</h2>
+    <ul class="works-cited">
+      <li>“Ancient DNA Reveals an Early African Origin of Cattle in the Americas.” <em>Florida Museum of Natural History</em>, Aug. 2023, <a href="https://www.floridamuseum.ufl.edu/science/ancient-dna-reveals-an-early-african-origin-of-cattle-in-the-americas/" target="_blank" rel="noopener">www.floridamuseum.ufl.edu/science/ancient-dna-reveals-an-early-african-origin-of-cattle-in-the-americas/</a>.</li>
+      <li>“Black Rocks; Cycling Nutrients and Energy Flows.” Lectures 22–23, BIO/ENV 101, University of Michigan, Fall 2026. Lecture.</li>
+      <li>Mekonnen, Mesfin M., and Arjen Y. Hoekstra. “A Global Assessment of the Water Footprint of Farm Animal Products.” <em>Ecosystems</em>, vol. 15, 2012, pp. 401–415.</li>
+      <li>“Modern Industrial Agriculture.” Lecture 19, BIO/ENV 101, University of Michigan, Fall 2026. Lecture.</li>
+      <li>“The Modern Agricultural System and World-Systems Theory.” Lectures 15–16, BIO/ENV 101, University of Michigan, Fall 2026. Lecture.</li>
+      <li>Tilman, David, and Michael Clark. “Global Diets Link Environmental Sustainability and Human Health.” <em>Nature</em>, vol. 515, 2014, pp. 518–522, <a href="https://doi.org/10.1038/nature13959" target="_blank" rel="noopener">doi.org/10.1038/nature13959</a>.</li>
+      <li>United States, Department of Agriculture, Economic Research Service. “Cattle &amp; Beef: Sector at a Glance.” <em>USDA ERS</em>, <a href="https://ers.usda.gov/topics/animal-products/cattle-beef/sector-at-a-glance" target="_blank" rel="noopener">ers.usda.gov/topics/animal-products/cattle-beef/sector-at-a-glance</a>. Accessed 9 Dec. 2026.</li>
+      <li>United States, Department of Agriculture, Economic Research Service. “Concentration in U.S. Meatpacking Industry and How It Affects Competition and Cattle Prices.” <em>Amber Waves</em>, Jan. 2024, <a href="https://www.ers.usda.gov/amber-waves/2024/january/concentration-in-u-s-meatpacking-industry-and-how-it-affects-competition-and-cattle-prices" target="_blank" rel="noopener">www.ers.usda.gov/amber-waves/2024/january/concentration-in-u-s-meatpacking-industry-and-how-it-affects-competition-and-cattle-prices</a>.</li>
+      <li>United States, Department of Agriculture, Foreign Agricultural Service. <em>Brazil: Livestock and Products Annual</em>. USDA FAS, 2024, <a href="https://www.fas.usda.gov/data/brazil-livestock-and-products-annual-11" target="_blank" rel="noopener">www.fas.usda.gov/data/brazil-livestock-and-products-annual-11</a>.</li>
+      <li>Verdugo, Marta Pereira, et al. “Ancient Cattle Genomics, Origins, and Rapid Turnover in the Fertile Crescent.” <em>Science</em>, vol. 365, no. 6449, 2019, pp. 173–176, <a href="https://pubmed.ncbi.nlm.nih.gov/31296769/" target="_blank" rel="noopener">pubmed.ncbi.nlm.nih.gov/31296769/</a>.</li>
+      <li>Wallerstein, Immanuel. <em>The Modern World-System</em>. Academic Press, 1974.</li>
+      <li><em>We Feed the World</em>. Directed by Erwin Wagenhofer, Allegro Film, 2005.</li>
+      <li class="todo">TODO: add the instructor’s name to the lecture entries (MLA starts with the speaker).</li>
+    </ul>
+  </section>
+</main>
+<nav class="next" aria-label="Continue"><a href="../index.html" data-finish="beef">Finish and return to the plate</a></nav>
+<script src="../js/timeline.js"></script>
+<script src="../js/steak-trip.js"></script>
+<script src="../js/journey.js"></script>
+</body>
+</html>

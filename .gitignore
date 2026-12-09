@@ -1,0 +1,5 @@
+writing/
+.DS_Store
+*.docx
+~$*
+.claude/

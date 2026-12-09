@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Plate of Food</title>
+<link rel="icon" href="art/icon.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="home">
+  <div class="sky" aria-hidden="true"></div>
+  <!-- Hidden until every food is gone; js/journey.js reveals it. -->
+  <h1 class="reveal" id="reveal">You are the future.</h1>
+  <!-- js/journey.js changes this as the visitor moves along. -->
+  <p class="hint" id="hint" aria-live="polite">Start with the vegetable.</p>
+  <nav class="table" aria-label="Sections">
+    <a class="platter" href="sections/plate.html"><img src="art/plate.webp" alt=""><span>The Plate</span></a>
+    <a class="food vegetable drawn" href="sections/vegetable.html"><img src="art/vegetable.webp" alt=""><span>Vegetable</span></a>
+    <a class="food fruit drawn" href="sections/fruit.html"><img src="art/fruit.webp" alt=""><span>Fruit</span></a>
+    <a class="food beef drawn" href="sections/beef.html"><img src="art/beef.webp" alt=""><span>Beef</span></a>
+    <a class="food chicken drawn" href="sections/chicken.html"><img src="art/chicken.webp" alt=""><span>Chicken</span></a>
+    <a class="food dairy drawn" href="sections/dairy.html"><img src="art/dairy.webp" alt=""><span>Dairy</span></a>
+  </nav>
+  <p class="restart" id="restart" hidden><a href="index.html">Start over</a></p>
+  <!-- The scenery leaves as foods are finished (see SCENERY in js/journey.js). js/apples.js hangs the apples in the trees. -->
+  <div class="ground" aria-hidden="true"></div>
+  <img class="corn-ground" src="art/corn-ground.webp" alt="">
+  <div class="tree left"><img src="art/tree-left.webp" alt=""></div>
+  <div class="tree right"><img src="art/tree-right.webp" alt=""></div>
+</main>
+<script src="js/apples.js"></script>
+<script src="js/sky.js"></script>
+<script src="js/journey.js"></script>
+</body>
+</html>

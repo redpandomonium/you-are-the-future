@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fruit: The Plantationocene</title>
+<link rel="icon" href="../art/icon.png">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="section-head">
+  <a class="back" href="../index.html">Back to the plate</a>
+  <div class="title">
+    <img src="../art/fruit.webp" alt="">
+    <div><p>Fruit</p><h1>The Plantationocene</h1></div>
+  </div>
+</header>
+<main class="section">
+  <section class="origin">
+    <h2>Where do apples come from?</h2>
+    <p>Bite into an apple and you’re tasting another side of the world. Apples’ origins are in the Tian Shan mountains of Central Asia, in what is now Kazakhstan, and traders carried them along the Silk Road (“Genomic Insights”). European colonists later brought them to North America (“Origins of Apples”), and today most U.S. apples come from Washington State (USDA NASS), with Michigan among the top producers (Agricultural Marketing Resource Center)!</p>
+    <p>Most apples now grow in orchards of a single variety, row after row of the same tree.</p>
+    <figure class="apple-map" id="apple-map">
+      <svg viewBox="0 0 1000 369" role="img" aria-labelledby="apple-map-title">
+        <title id="apple-map-title">Map of the apple’s journey: from the Tian Shan mountains in Kazakhstan, along the Silk Road to Europe, across the Atlantic to North America in the 1600s, and on to Michigan and Washington State.</title>
+        <image href="../art/apple-map-land.svg" width="1000" height="369"/>
+        <path class="route" d="M940,152 Q920,160 895,174 Q860,190 825,198 Q775,185 723,166 Q685,155 648,160 Q610,135 590,101 Q430,40 268,157 Q235,150 202,150 Q120,120 44,127"/>
+      <g class="stop" data-x="940" data-y="152"><circle cx="940" cy="152" r="6"/><text x="950" y="100" text-anchor="end">Tian Shan, Kazakhstan<tspan x="950" dy="22" class="sub">wild apples</tspan></text></g>
+      <g class="stop" data-x="825" data-y="198"><circle cx="825" cy="198" r="6"/><text x="825" y="232" text-anchor="middle">Silk Road</text></g>
+      <g class="stop" data-x="590" data-y="101"><circle cx="590" cy="101" r="6"/><text x="590" y="83" text-anchor="middle">Europe</text></g>
+      <g class="stop" data-x="268" data-y="157"><circle cx="268" cy="157" r="6"/><text x="268" y="197" text-anchor="middle">North America<tspan x="268" dy="22" class="sub">1600s</tspan></text></g>
+      <g class="stop" data-x="202" data-y="150"><circle cx="202" cy="150" r="6"/><text x="192" y="128" text-anchor="middle">Michigan</text></g>
+      <g class="stop" data-x="44" data-y="127"><circle cx="44" cy="127" r="6"/><text x="30" y="167" text-anchor="start">Washington</text></g>
+        <image class="traveler" href="../art/apple.png" width="44" height="44"/>
+      </svg>
+      <figcaption>The apple’s trip to your plate. <button type="button" id="apple-replay">Replay</button></figcaption>
+    </figure>
+  </section>
+  <section class="text">
+    <h2>Cotton, sugar, and bananas</h2>
+    <p>A plantation grows one crop over a huge area. This era created the <strong>Plantationocene</strong>: plantations were incredibly productive, were built on extensive private landholdings, grew a single crop, and depended on controlled labor, most notably slavery.</p>
+    <ul class="sisters">
+      <li><strong>Sugar</strong> came first, from Muslim growers between 700 and 1500. Then Europeans began to plant it in the Canary Islands and Madeira, until it really took off in the Caribbean and Brazil.</li>
+      <li><strong>Cotton</strong> was essential to the Industrial Revolution. By 1855, 52 mills in Lowell, Massachusetts employed more than 13,000 workers, and much of their cotton was picked by enslaved people in the South.</li>
+      <li><strong>Bananas</strong> became the 20th century’s crop, grown for export across Central America and the Caribbean (<em>Life and Debt</em>).</li>
+    </ul>
+    <p>An intercrop needed only one acre to do what 1.58 acres of single crops did, so ecologically it won. However, some crops sold for far more than others, so plantation owners were incentivized to mass-produce a single crop at the expense of more land. Therefore, plantations worked. The costs were paid by the people forced to work them and by the land.</p>
+  </section>
+  <section class="text">
+    <h2>The transatlantic slave trade</h2>
+    <p>A plantation needed more workers than any free labor market would supply, so planters bought people. Roughly 12.5 million Africans were forced onto slave ships between the 1500s and 1800s, and about 10.7 million survived the crossing (“Trans-Atlantic Slave Trade”). That crossing, the Middle Passage, was one leg of the Triangular Trade linking Europe, Africa and the Americas.</p>
+    <p>Enslaved people resisted every day by slowing work, running away and organizing, and in Haiti they overthrew the whole system. Still, the plantation system their labor built continues today, with machinery now doing the work.</p>
+  </section>
+  <details class="offshoot">
+    <summary>How does fruit continue to disenfranchise? United Fruit in Guatemala</summary>
+    <p>By the early 1950s, the United Fruit Company (today’s Chiquita) owned about 70% of Guatemala’s private land but used only about 15% of it. When democratically elected President Jacobo Árbenz pushed for land reform that would give idle land to farmers, the U.S. backed a CIA-organized coup in 1954 that removed him. The coup harmed democracy in favor of U.S. economic interests.</p>
+    <p>Who decides matters. The workers who picked the bananas didn’t eat them; the fruit went to shoppers in the U.S. This is a <strong>disarticulated economy</strong>: because the workers aren’t the customers, the owner wants their wages as low as possible. This still affects the political stability of Guatemala today.</p>
+    <div class="photos mixed">
+      <figure>
+        <img src="../art/photos/ufco-ship.jpg" alt="Old black-and-white photo of a large steamship docked at a pier" loading="lazy">
+        <figcaption>A United Fruit “Great White Fleet” steamship in Puerto Barrios, Guatemala, 1920. Ships like this carried bananas to U.S. shoppers. Public domain.</figcaption>
+      </figure>
+      <figure>
+        <img src="../art/photos/arbenz.jpg" alt="Black-and-white portrait of Jacobo Árbenz in a military uniform" loading="lazy">
+        <figcaption>Jacobo Árbenz, Guatemala’s elected president, in 1951. Public domain.</figcaption>
+      </figure>
+    </div>
+  </details>
+  <section class="text takeaway">
+    <h2>What this means for your plate</h2>
+    <p>The plantation’s recipe (one crop, cheap labor, land owned far away) still shapes the fruit on your grocery shelf. Next time you buy bananas, ask: who picked these, and who really paid for them to be there? Next, follow a steak, which travels even farther to reach you.</p>
+  </section>
+  <section class="interactive">
+    <h2>Timeline</h2>
+    <p class="tl-hint">Hover over or tap a drawing to read what happened.</p>
+    <ol class="timeline">
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-0">
+          <img src="../art/icons/apple.png" alt=""><span class="tl-date">1400s</span>
+        </button>
+        <p class="tl-text" id="tl-text-0"><strong>1400s:</strong> Sugar cane plantations spread to the Canary Islands and Madeira on enslaved labor.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-1">
+          <img src="../art/icons/beef.png" alt=""><span class="tl-date">1500s–1800s</span>
+        </button>
+        <p class="tl-text" id="tl-text-1"><strong>1500s–1800s:</strong> The Triangular Trade and the Middle Passage carry millions of Africans to the Americas.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-2">
+          <img src="../art/icons/chicken.png" alt=""><span class="tl-date">1697–1791</span>
+        </button>
+        <p class="tl-text" id="tl-text-2"><strong>1697–1791:</strong> French rule in Haiti; coffee and sugar plantations grow on massive slave imports.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-3">
+          <img src="../art/icons/dairy.png" alt=""><span class="tl-date">1791</span>
+        </button>
+        <p class="tl-text" id="tl-text-3"><strong>1791:</strong> Enslaved people in northern Haiti rise up under Toussaint Louverture.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-4">
+          <img src="../art/icons/vegetable.png" alt=""><span class="tl-date">1803</span>
+        </button>
+        <p class="tl-text" id="tl-text-4"><strong>1803:</strong> Haitian rebels defeat France.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-5">
+          <img src="../art/icons/apple.png" alt=""><span class="tl-date">1825</span>
+        </button>
+        <p class="tl-text" id="tl-text-5"><strong>1825:</strong> France demands 150 million francs from Haiti.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-6">
+          <img src="../art/icons/beef.png" alt=""><span class="tl-date">1855</span>
+        </button>
+        <p class="tl-text" id="tl-text-6"><strong>1855:</strong> Lowell’s 52 cotton mills weave 2.25 million yards of cloth a week.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-7">
+          <img src="../art/icons/chicken.png" alt=""><span class="tl-date">1863</span>
+        </button>
+        <p class="tl-text" id="tl-text-7"><strong>1863:</strong> The Emancipation Proclamation, and Harriet Tubman’s Combahee River Raid frees nearly 800 people.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-8">
+          <img src="../art/icons/dairy.png" alt=""><span class="tl-date">1915–1934</span>
+        </button>
+        <p class="tl-text" id="tl-text-8"><strong>1915–1934:</strong> U.S. military occupation of Haiti.</p>
+      </li>
+      <li>
+        <button type="button" class="tl-point" aria-expanded="false" aria-controls="tl-text-9">
+          <img src="../art/icons/vegetable.png" alt=""><span class="tl-date">1954</span>
+        </button>
+        <p class="tl-text" id="tl-text-9"><strong>1954:</strong> CIA-backed coup in Guatemala after Árbenz’s land reform threatens United Fruit.</p>
+      </li>
+    </ol>
+  </section>
+  <section class="sources">
+    <h2>Works Cited</h2>
+    <ul class="works-cited">
+      <li>Agricultural Marketing Resource Center. “Apples.” <em>AgMRC</em>, <a href="https://www.agmrc.org/commodities-products/fruits/apples" target="_blank" rel="noopener">www.agmrc.org/commodities-products/fruits/apples</a>. Accessed 9 Dec. 2026.</li>
+      <li>“Agriculture and Capitalism.” Lecture 17, BIO/ENV 101, University of Michigan, 14 Oct. 2026. Lecture.</li>
+      <li>“Black Rocks and Such.” Lecture 22, BIO/ENV 101, University of Michigan, Fall 2026. Lecture.</li>
+      <li>“Civil War and Reconstruction.” Lectures 14–15, BIO/ENV 101, University of Michigan, Fall 2026. Lecture.</li>
+      <li>“Genomic Insights Reveal the Surprising Journey of the Apple.” <em>Cornell Chronicle</em>, Cornell University, Aug. 2017, <a href="https://news.cornell.edu/node/288141" target="_blank" rel="noopener">news.cornell.edu/node/288141</a>.</li>
+      <li>Gobierno de Guatemala. “Presidente Jacobo Árbenz Guzmán.” 1951. <em>Wikimedia Commons</em>, <a href="https://commons.wikimedia.org/wiki/File:Jacobo_Arbenz_1951_(cropped).jpg" target="_blank" rel="noopener">commons.wikimedia.org/wiki/File:Jacobo_Arbenz_1951_(cropped).jpg</a>. Accessed 9 Dec. 2026.</li>
+      <li><em>Life and Debt</em>. Directed by Stephanie Black, Tuff Gong Pictures, 2001.</li>
+      <li>“Origins of Apples in America.” <em>Horne Creek Farm</em>, North Carolina Historic Sites, <a href="https://historicsites.nc.gov/all-sites/horne-creek-farm/apples/apple-history/origins-apples-america" target="_blank" rel="noopener">historicsites.nc.gov/all-sites/horne-creek-farm/apples/apple-history/origins-apples-america</a>. Accessed 9 Dec. 2026.</li>
+      <li>“Sugar, Slavery and the Plantationocene; West Africa and the Slave Trade.” Lectures 4–7, BIO/ENV 101, University of Michigan, Fall 2026. Lecture.</li>
+      <li>“The Haitian Revolution and Its Aftermath.” Lectures 12–13, BIO/ENV 101, University of Michigan, Fall 2026. Lecture.</li>
+      <li>“The Plantationocene, Monoculture and the Land Equivalent Ratio.” Lectures 10–11, BIO/ENV 101, University of Michigan, Fall 2026. Lecture.</li>
+      <li>“Trans-Atlantic Slave Trade: Estimates.” <em>SlaveVoyages</em>, <a href="https://legacy.slavevoyages.org/assessment/estimates" target="_blank" rel="noopener">legacy.slavevoyages.org/assessment/estimates</a>. Accessed 9 Dec. 2026.</li>
+      <li>United Fruit Company. “Great White Fleet Steam Ship in Puerto Barrios, Izabal, Guatemala.” 1920. <em>Wikimedia Commons</em>, <a href="https://commons.wikimedia.org/wiki/File:UFCO3.jpg" target="_blank" rel="noopener">commons.wikimedia.org/wiki/File:UFCO3.jpg</a>. Accessed 9 Dec. 2026.</li>
+      <li>United States, Department of Agriculture, National Agricultural Statistics Service. <em>Fruit: Washington Apple Production</em>. USDA NASS, 2024, <a href="https://www.nass.usda.gov/Statistics_by_State/Washington/Publications/Fruit/2024/FR08.pdf" target="_blank" rel="noopener">www.nass.usda.gov/Statistics_by_State/Washington/Publications/Fruit/2024/FR08.pdf</a>.</li>
+      <li class="todo">TODO: add the instructor’s name to the lecture entries (MLA starts with the speaker).</li>
+    </ul>
+  </section>
+</main>
+<nav class="next" aria-label="Continue"><a href="../index.html" data-finish="fruit">Finish and return to the plate</a></nav>
+<script src="../js/apple-map.js"></script>
+<script src="../js/timeline.js"></script>
+<script src="../js/journey.js"></script>
+</body>
+</html>

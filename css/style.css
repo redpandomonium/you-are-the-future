@@ -1,0 +1,251 @@
+/* Change these to match your drawings. */
+:root {
+  --paper: #ffffff;
+  --ink: #3a1417;
+  --pencil: #b3202c;
+  --wash: #fbeeee;
+  --font: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.125rem/1.6 var(--font); }
+h1, h2 { line-height: 1.15; text-wrap: balance; }
+a { color: var(--pencil); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pencil); outline-offset: 4px; }
+img { display: block; width: 100%; }
+
+/* Home: foods circle the plate so the flower in the middle stays visible. */
+.home { min-height: 100vh; padding: 2rem 1.25rem 4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+/* Trees stand at the edges of the screen, behind everything else. */
+.home { --table: min(100%, max(20rem, 100vh - 14rem)); --ground: clamp(70px, 17vh, 190px); position: relative; overflow: hidden; isolation: isolate; background: #000; color: #fff; }
+/* The sky is your painting and a mirror image of it, side by side, so it can loop with no seam.
+   js/sky.js measures how wide one loop is; 150s is how long one loop takes. */
+.sky { position: absolute; z-index: -2; top: 0; bottom: 0; left: 0; width: calc(100% + var(--loop, 0px)); background: url(../art/sky-loop.jpg) left top / auto 100% repeat-x; animation: drift 150s linear infinite; }
+@keyframes drift { to { transform: translateX(calc(-1 * var(--loop, 0px))); } }
+.tree { position: absolute; bottom: 0; z-index: -1; width: min(27vw, 42vh); --apple: 13; }
+.apple { position: absolute; left: var(--x); top: var(--y); width: calc(var(--apple) * 1%); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 0; transition: rotate .2s ease-out; }
+/* Invisible margin, so small apples are still easy to click. */
+/* A copy of the tree drawn over the apples, but only in a ring around each one,
+   so the leaves overlap the apple edges. js/apples.js draws the rings. */
+.leaves { position: absolute; inset: 0; background: var(--tree) 0 0 / 100% 100%; pointer-events: none; }
+.tree.left { --tree: url(../art/tree-left.webp); }
+.tree.right { --tree: url(../art/tree-right.webp); }
+.apple::after { content: ""; position: absolute; inset: -8px; }
+.apple:hover { rotate: 10deg; }
+.apple.fallen { top: auto; bottom: .25rem; cursor: default; rotate: none; transform-origin: 50% 50%; }
+/* Your hills, along the bottom, behind the trees. */
+.ground { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: var(--ground); background: url(../art/ground.webp) center top / 100% 100% no-repeat; pointer-events: none; }
+/* Loose corn lying on the grass, left of the plate (in the middle on phones). */
+.corn-ground { position: absolute; z-index: -1; left: max(4.5rem, 50% - var(--table) / 2 - 13rem); bottom: calc(var(--ground) * .22); width: 7.5rem; pointer-events: none; }
+.tree.left { left: 0; }
+.tree.right { right: 0; }
+.home h1 { margin: 0; text-align: center; font-size: clamp(1.9rem, 4.5vw, 3.25rem); }
+.hint { margin: .5rem 0 1.5rem; padding: .2rem .9rem; border-radius: 1rem; text-align: center; color: var(--ink); background: rgb(255 250 240 / .85); }
+.home .gone { display: none; }
+/* The title stays invisible (but keeps its space, so nothing jumps) until the plate is empty. */
+.reveal { opacity: 0; visibility: hidden; transform: translateY(.5rem); transition: opacity 1.6s ease, transform 1.6s ease, visibility 0s 1.6s; }
+.reveal.shown { opacity: 1; visibility: visible; transform: none; transition: opacity 1.6s ease, transform 1.6s ease; }
+.table { position: relative; width: var(--table); aspect-ratio: 1; }
+/* Hovering the plate grows everything on it too, so the foods stay in place. */
+.table { transition: transform .3s ease-out; }
+.table:has(.platter:not(.locked):hover), .table:has(.platter:focus-visible) { transform: scale(1.06); }
+.table { pointer-events: none; }
+.table a { pointer-events: auto; }
+.platter, .food { position: absolute; color: var(--ink); font-weight: 600; text-decoration: none; border-radius: 50%; }
+.platter { inset: 0; }
+.platter img { height: 100%; }
+.platter span { position: absolute; top: calc(100% + .5rem); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: .1rem .75rem; border-radius: 1rem; background: rgb(255 250 240 / .85); }
+.food { left: var(--x); top: var(--y); width: var(--w); transform: translate(-50%, -50%); transition: transform .2s ease-out; }
+.food span { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+/* Add "drawn" to a food once its real drawing is in: the label moves below it. */
+.food.drawn span { inset: 100% 0 auto; }
+a.food:not(.locked):hover, a.food:focus-visible { transform: translate(-50%, -58%) scale(1.05); z-index: 2; }
+/* The path: foods not reached yet are dimmed, the one to click next pulses, finished ones are gone. */
+.locked { cursor: default; }
+.food.locked { opacity: .45; filter: saturate(.35); }
+.food.up-next img, .platter.up-next span { animation: beckon 1.6s ease-in-out infinite; }
+@keyframes beckon { 50% { scale: 1.08; } }
+.food.gone { display: none; }
+.restart { position: absolute; top: 1rem; right: 1.25rem; margin: 0; z-index: 3; }
+.restart a { padding: .25rem .75rem; border-radius: 1rem; background: rgb(255 250 240 / .85); font-size: .95rem; }
+.platter:not(.locked):hover span, a.food:not(.locked):hover span { text-decoration: underline; text-underline-offset: .2em; }
+/* The five foods sit evenly around the flower in the middle, like points of a star. */
+.fruit     { --x: 50%; --y: 19%; --w: 24%; }
+.beef      { --x: 77%; --y: 40%; --w: 26%; }
+.dairy     { --x: 66%; --y: 69%; --w: 12.5%; }
+.chicken   { --x: 34%; --y: 70%; --w: 21%; }
+.vegetable { --x: 23%; --y: 40%; --w: 21%; }
+
+/* Sections */
+.section-head { background: var(--wash); padding: 1.25rem 1.25rem 2.5rem; }
+.section-head > * { max-width: 60rem; margin-inline: auto; }
+.back { display: block; padding: .5rem 0; }
+.title { display: flex; align-items: center; gap: 2rem; margin-top: 1rem; }
+.title img { width: auto; max-width: min(34%, 280px); max-height: 240px; }
+.title p { margin: 0; color: var(--pencil); font-weight: 600; }
+.title h1 { margin: .25rem 0 0; font-size: clamp(1.75rem, 5vw, 3rem); }
+.section { max-width: 62.5rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.text, .sources { max-width: 40rem; margin-top: 2.5rem; }
+.origin { max-width: 46rem; margin-top: 2rem; font-size: 1.3rem; line-height: 1.5; }
+.origin h2 { font-size: 2rem; margin-bottom: 1rem; }
+.interactive { margin-top: 3.5rem; padding: 2rem 0; border-block: 2px solid var(--pencil); }
+.interactive h2 { margin-top: 0; }
+.next { padding: 1.5rem; text-align: center; background: var(--wash); font-weight: 600; }
+.next a { display: inline-block; padding: .5rem; }
+.todo { padding: .75rem 1rem; border: 2px dashed var(--pencil); color: var(--pencil); }
+
+/* Vegetable plot */
+.plant-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+.plant-buttons button { font: inherit; font-weight: 600; min-height: 44px; padding: .5rem 1.1rem; color: var(--pencil); background: var(--paper); border: 2px solid var(--pencil); border-radius: 6px; cursor: pointer; }
+.plant-buttons button[aria-pressed="true"] { background: var(--pencil); color: #fff; }
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: start; margin: 1.5rem 0; }
+.plot { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; padding: 1rem; background: #7a5136; border-radius: 6px; }
+.mound { position: relative; aspect-ratio: 1; border-radius: 50%; background: #936748; }
+.mound img { position: absolute; inset: 0; height: 100%; object-fit: contain; transform: scale(0); transform-origin: 50% 85%; transition: transform .35s ease-out; }
+.mound img.planted { transform: scale(1); }
+.demo p { margin: 0; }
+.ler-value { line-height: 1; }
+.ler-value strong { font-size: 3.5rem; font-variant-numeric: tabular-nums; color: var(--pencil); }
+#land p { margin: .75rem 0 .25rem; font-weight: 600; }
+.bar { display: flex; height: 2.25rem; }
+.bar span { display: grid; place-items: center; overflow: hidden; font-size: .9rem; color: var(--ink); border: 1px solid var(--ink); }
+.bar span + span { border-left: 0; }
+.bar .mixed { background: #d9e6c8; }
+.bar .corn { background: #f6d45a; }
+.bar .beans { background: #a9cf9a; }
+.bar .squash { background: #f0a63a; }
+#ler-math { margin-top: 1rem; font-variant-numeric: tabular-nums; }
+#ler-math p { margin: .25rem 0; }
+
+@media (max-width: 640px) {
+  .home { justify-content: flex-start; }
+  .restart { top: auto; bottom: 1rem; right: 50%; translate: 50% 0; }
+  .table { width: 100%; }
+  .tree { width: min(34vw, 15vh); }
+  .tree { --apple: 20; }
+  .corn-ground { left: 50%; translate: -50%; width: 5.5rem; }
+  .food { font-size: 1rem; }
+  .vegetable { --x: 22%; --w: 23%; }
+  .title { gap: 1rem; }
+  .title img { max-width: 26%; max-height: 140px; }
+  .title h1 { font-size: 1.5rem; }
+  .demo { grid-template-columns: 1fr; gap: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .sky, .up-next img, .up-next span { animation: none; } }
+
+/* Vegetable page: the Three Sisters list and the clickable chinampas offshoot */
+.sisters { padding-left: 1.25rem; }
+.sisters li { margin-bottom: .4rem; }
+.offshoot { max-width: 40rem; margin: 2.5rem 0 0; padding: 0 1.25rem; border: 2px solid var(--pencil); border-radius: 10px; background: var(--wash); }
+.offshoot summary { padding: 1rem 0; font-size: 1.35rem; font-weight: 700; cursor: pointer; color: var(--ink); }
+.offshoot summary::after { content: "  (click to open)"; font-size: 1rem; font-weight: 500; color: var(--pencil); }
+.offshoot[open] summary::after { content: ""; }
+
+/* Vegetable plot: the corn estimate slider */
+.corn-control { margin: 1rem 0; }
+.corn-control input { width: 100%; accent-color: var(--pencil); }
+.corn-control .note { margin: .25rem 0 0; font-size: .9rem; color: #6b5b5c; }
+
+/* MLA Works Cited: alphabetical, hanging indent, no bullets */
+.works-cited { list-style: none; padding: 0; }
+.works-cited li { padding-left: 2.5rem; text-indent: -2.5rem; margin-bottom: .6rem; overflow-wrap: anywhere; }
+
+/* Lists with a bold label, and facts still waiting on a source */
+.labeled { padding-left: 1.25rem; }
+.labeled li { margin-bottom: .5rem; }
+mark.verify { padding: 0 .35em; border-radius: 4px; background: #ffe58a; color: var(--ink); font-size: .8em; font-weight: 600; white-space: nowrap; }
+
+/* Photos inside the click-to-open boxes */
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.25rem 0 1.5rem; }
+.photos figure { margin: 0; }
+.photos img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--pencil); }
+.photos figcaption { margin-top: .4rem; font-size: .85rem; line-height: 1.4; color: var(--pencil); }
+.photos .tall { grid-column: 1 / -1; justify-self: center; width: min(100%, 22rem); }
+.photos.mixed { grid-template-columns: 3fr 2fr; align-items: start; }
+@media (max-width: 600px) { .photos, .photos.mixed { grid-template-columns: 1fr; } }
+
+/* Fruit page: the apple's trip map */
+.apple-map { margin: 1.5rem 0 0; }
+.apple-map svg { display: block; width: 100%; height: auto; background: #fff; border: 2px solid var(--pencil); border-radius: 10px; }
+.apple-map .route { fill: none; stroke: var(--pencil); stroke-width: 3.5; stroke-linecap: round; stroke-dasharray: 6000; stroke-dashoffset: 6000; }
+.apple-map .stop { opacity: 0; transition: opacity .5s; }
+.apple-map .stop.shown { opacity: 1; }
+.apple-map .stop circle { fill: #fff; stroke: var(--pencil); stroke-width: 3; }
+.apple-map text { font: 700 22px var(--font); fill: var(--ink); paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+.apple-map .sub { font-weight: 500; fill: var(--pencil); }
+.apple-map figcaption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .5rem; font-size: .9rem; color: var(--pencil); }
+.apple-map button { font: inherit; font-weight: 600; color: var(--pencil); background: var(--wash); border: 2px solid var(--pencil); border-radius: 999px; padding: .2rem .9rem; cursor: pointer; }
+
+/* Timeline: a line with your drawings as its points. Text for the open point shows under the line.
+   js/timeline.js wraps the list in .tl-wrap, which holds the text box so it stays put when the line scrolls on phones. */
+.tl-hint { margin: 0 0 1rem; font-size: .95rem; color: var(--pencil); }
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline .tl-point { all: unset; }
+.tl-wrap { position: relative; min-height: 15rem; }
+.timeline.js { display: flex; padding: .5rem 0 0; }
+.timeline.js li { flex: 1 1 0; display: flex; justify-content: center; background: linear-gradient(var(--pencil), var(--pencil)) 0 calc(.5rem + 1.5rem) / 100% 4px no-repeat; }
+.timeline.js li:first-child { background-size: 50% 4px; background-position-x: 100%; }
+.timeline.js li:last-child { background-size: 50% 4px; background-position-x: 0; }
+.timeline.js .tl-point { position: relative; display: flex; flex-direction: column; align-items: center; gap: .35rem; cursor: pointer; border-radius: 8px; }
+.timeline.js .tl-point:focus-visible { outline: 3px solid var(--pencil); outline-offset: 4px; }
+.timeline.js .tl-point img { width: 3.2rem; height: 3.2rem; object-fit: contain; background: #fff; border-radius: 50%; transition: transform .25s ease-out; filter: drop-shadow(0 1px 2px rgba(58,20,23,.25)); }
+.timeline.js .tl-date { font-size: .72rem; font-weight: 700; line-height: 1.15; text-align: center; color: var(--pencil); max-width: 4.5rem; }
+.timeline.js li.open .tl-point img { transform: scale(1.45) translateY(-4px); }
+.timeline.js li.open .tl-date { color: var(--ink); }
+.timeline.js .tl-text { position: absolute; left: 0; right: 0; top: 7rem; margin: 0; padding: 1rem 1.25rem; background: var(--wash); border: 2px solid var(--pencil); border-radius: 10px; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity .25s, transform .25s, visibility .25s; }
+.timeline.js li.open .tl-text { opacity: 1; visibility: visible; transform: none; }
+@media (max-width: 600px) {
+  .tl-wrap { min-height: 18rem; }
+  .timeline.js { overflow-x: auto; scroll-snap-type: x mandatory; padding-top: 1rem; }
+  .timeline.js li { flex: 0 0 5rem; scroll-snap-align: center; background-position-y: 2.5rem; }
+  .timeline.js li:first-child, .timeline.js li:last-child { background-position-y: 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .timeline.js * { transition: none !important; } }
+
+/* Beef page: the steak's trip, pinned to the top while you read */
+.trip { position: sticky; top: 0; z-index: 5; margin: 0 -1.25rem 1.5rem; padding: .5rem 1.25rem .6rem; background: rgba(255,255,255,.94); border-bottom: 2px solid var(--pencil); backdrop-filter: blur(4px); }
+.trip-label { margin: 0 0 .25rem; font-size: .85rem; color: var(--pencil); }
+.trip-label strong { color: var(--ink); }
+.trip-line { position: relative; list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; }
+.trip-line { --half: 2.25rem; }
+.trip-line::before, .trip-line::after { content: ""; position: absolute; left: var(--half); right: var(--half); top: 1.1rem; height: 3px; background: #ecc9cb; }
+.trip-line::after { right: auto; background: var(--pencil); }
+.trip-line::after { width: calc((100% - 2 * var(--half)) * var(--p, 0)); }
+.trip-line li { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 4.5rem; font-size: .68rem; font-weight: 700; text-align: center; color: #c98a8f; }
+.trip-line img { width: 2.2rem; height: 2.2rem; object-fit: contain; background: #fff; border-radius: 50%; opacity: .45; filter: grayscale(.8); transition: opacity .3s, filter .3s; }
+.trip-line li.reached { color: var(--ink); }
+.trip-line li.reached img { opacity: 1; filter: none; }
+.trip-steak { position: absolute; z-index: 2; top: -.1rem; left: calc(var(--half) + (100% - 2 * var(--half)) * var(--p, 0)); width: 2.4rem; transform: translateX(-50%); pointer-events: none; filter: drop-shadow(0 2px 3px rgba(58,20,23,.35)); }
+
+/* Beef page: the methane equation and the diet chart */
+.equation { margin: 1rem 0; padding: .8rem 1rem; font-size: 1.25rem; font-weight: 700; text-align: center; background: var(--wash); border-radius: 10px; }
+.diet-chart { margin: 1.75rem 0 0; }
+.diet-chart figcaption { margin-bottom: .9rem; }
+.diet-chart figcaption span { display: block; font-size: .9rem; color: var(--pencil); }
+.bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.bars li { display: grid; grid-template-columns: 11rem 1fr 2.5rem; align-items: center; gap: .75rem; font-size: .95rem; }
+.bar-track { display: block; height: 1.4rem; min-width: 0; }
+.bar { display: block; height: 100%; width: 0; background: var(--pencil); border-radius: 0 4px 4px 0; transition: width 1s cubic-bezier(.2,.7,.2,1); }
+.diet-chart.grown .bar { width: var(--v); }
+.bars li:nth-child(2) .bar { transition-delay: .15s; } .bars li:nth-child(3) .bar { transition-delay: .3s; } .bars li:nth-child(4) .bar { transition-delay: .45s; }
+.bars li:hover .bar { background: var(--ink); }
+.bar-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .bars li { grid-template-columns: 7.5rem 1fr 2rem; font-size: .85rem; } .trip-line { --half: 1.8rem; } .trip-line li { width: 3.6rem; font-size: .6rem; } }
+@media (prefers-reduced-motion: reduce) { .bar { transition: none; }  }
+
+/* Chicken page: the Great Squeeze loop. Steps sit on a circle; --i is each step's place, --at the bird's. */
+.squeeze { margin: 1.75rem 0 0; padding: 1.25rem; background: var(--wash); border: 2px solid var(--pencil); border-radius: 10px; }
+.squeeze figcaption { font-weight: 700; margin-bottom: .5rem; }
+.loop { --r: 8.5rem; --n: 5; position: relative; width: calc(2 * var(--r) + 8rem); height: calc(2 * var(--r) + 4rem); margin: 0 auto; }
+.loop::before { content: ""; position: absolute; left: 50%; top: 50%; width: calc(2 * var(--r)); height: calc(2 * var(--r)); transform: translate(-50%, -50%); border: 3px dashed var(--pencil); border-radius: 50%; }
+.loop-steps { list-style: none; margin: 0; padding: 0; }
+.loop-steps li { --a: calc(var(--i) / var(--n) * 360deg - 90deg); position: absolute; left: calc(50% + cos(var(--a)) * var(--r)); top: calc(50% + sin(var(--a)) * var(--r)); transform: translate(-50%, -50%); width: 7rem; padding: .35rem .5rem; font-size: .85rem; font-weight: 600; line-height: 1.2; text-align: center; background: #fff; border: 2px solid #ecc9cb; border-radius: 8px; transition: border-color .3s, background .3s, color .3s; }
+.loop-steps li.here { border-color: var(--pencil); background: var(--pencil); color: #fff; }
+.loop-bird { --a: calc(var(--at, 0) / var(--n) * 360deg - 90deg); position: absolute; width: 3rem; left: calc(50% + cos(var(--a)) * (var(--r) - 3.2rem)); top: calc(50% + sin(var(--a)) * (var(--r) - 3.2rem)); transform: translate(-50%, -50%); transition: left .45s ease, top .45s ease; }
+.loop-count { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; font-size: .85rem; text-align: center; color: var(--pencil); }
+.loop-buttons { display: flex; justify-content: center; gap: .75rem; margin-top: .75rem; }
+.loop-buttons button { font: inherit; font-weight: 600; min-height: 44px; padding: .4rem 1.2rem; color: var(--pencil); background: #fff; border: 2px solid var(--pencil); border-radius: 999px; cursor: pointer; }
+#loop-break { background: var(--pencil); color: #fff; }
+.squeeze.broken .loop { opacity: .35; filter: grayscale(1); }
+.loop-out { margin: 1rem 0 0; font-weight: 600; }
+@media (max-width: 600px) { .loop { --r: 6.5rem; transform: scale(.95); } .loop-steps li { width: 5.8rem; font-size: .75rem; } }
+@media (prefers-reduced-motion: reduce) { .loop-bird { transition: none; } }
